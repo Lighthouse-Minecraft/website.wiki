@@ -198,7 +198,7 @@ After you are done refactoring, **Run the tests again!** Double check that every
 That's it, now move on to the next test.
 
 # Example Tests
-* [[Example Test - Create Button on Index]]
+* [[Example Test - Page Loading]]
 
 # Helpers and Info
 
