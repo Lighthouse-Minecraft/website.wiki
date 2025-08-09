@@ -170,6 +170,36 @@ describe('Meeting Create - Loading', function () {
 
 ```
 
+## Run Your Test
+
+When developing it's way faster to only run the tests in the one Test File that you're working on. Use the ``--filter`` to specify that file.
+
+``php artisan test --filter FeaturePageTest`` where _FeaturePageTest_ is your Test File, (i.e. ``BlogIndexTest`` or ``BlogCreateTest``).
+
+If following TDD practices, this test should fail, because you have not written the code for it yet!
+
+## Write Your Code
+
+Now that you have a failing test, go write the code needed to make it pass. Bare minimum code! No style, design, nothing extra, just get what you need on the page.
+
+Then after you add your code, run the test again and make sure it passes. Also make sure you didn't break any other tests in the process.
+
+Once all tests in your Test File pass, move on to the final step.
+
+## Refactor Your Code!
+
+Alright, you wrote the bare bones version of your feature, and all of your tests pass, great! 
+
+Now refactor your code to add the pieces that are part of what you did but are not testable. For instance, you may have just verified that all of the Blog Post Names display on the page, but you didn't style it. 
+
+We don't really need to test that you are putting this in a ``<flux:card>`` or ``<flux:accordion>`` or just a plain old ``<div>``. We don't really need to test that you are adding css classes to it. So go add that stuff now.
+
+**BUT NO LOGIC**! All logic should be added via the TDD process. If you realize you need to add logic, such as pagination, or filtering certain records for certain users, then that goes into a new test.
+
+After you are done refactoring, **Run the tests again!** Double check that everything is still green and that you didn't break anything accidentally.
+
+That's it, now move on to the next test.
+
 # Helpers and Info
 
 ## loginAsAdmin()
