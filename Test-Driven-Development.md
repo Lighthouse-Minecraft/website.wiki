@@ -40,3 +40,42 @@ I like to just add a bunch of comments in the test file with a short description
 // - Crew Members cannot view the page
 // - Jr Crew and above with the 'Meeting Secretary' role can view the page
 ```
+
+## Plan Describe Group Sections
+
+The Pest testing framework allows you to group tests together. Use these however you need to for adding structure to your tests. I break mine up into sections like _Page loading_, _Page Permissions_, _Livewire Components_, and _Functionality_.
+
+As you do this, you will likely refine your test ideas so just update those here.
+
+```php
+<?php
+
+describe('Meeting Create - Loading', function () {
+    // The Create button is displayed on the Index page
+
+    // Load the page and views
+});
+
+describe('Meeting Create - Livewire Display Form Component', function () {
+    // Loads the Livewire component for displaying the Create Modal
+
+    // The modal includes the submit button
+});
+
+describe('Meeting Create - Functionality', function () {
+    // The form data saves
+
+    // Handle input validation
+
+    // On form save redirect to meeting.show
+});
+
+describe('Meeting Create - Permisisons and Security', function () {
+    // Handle page permissions
+    // - Display a 404 instead of permission denied
+    // - Members cannot view the page
+    // - All officers can view the page
+    // - Crew Members cannot view the page
+    // - Jr Crew and above with the 'Meeting Secretary' role can view the page
+});
+```
