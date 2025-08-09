@@ -79,3 +79,58 @@ describe('Meeting Create - Permisisons and Security', function () {
     // - Jr Crew and above with the 'Meeting Secretary' role can view the page
 });
 ```
+
+## Create Your Test Outlines
+
+With Pest you can create a test here and just mark it as ``todo()``.
+
+To assign yourself use ``todo(assignee: 'jonzenor')`` using your GitHub username. 
+
+You can also assign the tests to a specific Issue number using ``todo(issue: 123)``.
+
+When you mark a test, or a describe section, as todo, those tests will not be run.
+
+Adding these organization tags makes it so we can quickly find related tests.
+
+```php
+<?php
+
+describe('Meeting Create - Loading', function () {
+
+    it('has a button on the meeting.index page that links to it')->todo();
+
+    it('loads successfully with its view')->todo();
+
+})->todo(assignee: 'jonzenor', issue: 13);
+
+describe('Meeting Create - Livewire Display Form Component', function () {
+
+    it('includes the livewire Create Meeting modal')->todo();
+
+    it('includes a submit button on the form')->todo();
+
+})->todo(assignee: 'jonzenor', issue: 13);
+
+describe('Meeting Create - Functionality', function () {
+
+    it('submits form data without error')->todo();
+
+    it('saves the form data')->todo();
+
+    it('validates user input')->todo();
+
+    it('redirects to meeting.show after saving')->todo();
+
+})->todo(assignee: 'jonzenor', issue: 13);
+
+describe('Meeting Create - Permissions and Security', function () {
+    // Handle page permissions
+    // - Display a 404 instead of permission denied
+    // - Members cannot view the page
+    // - All officers can view the page
+    // - Crew Members cannot view the page
+    // - Jr Crew and above with the 'Meeting Secretary' role can view the page
+})->todo(assignee: 'jonzenor', issue: 13);
+```
+
+You can just do this step as you go for each test instead of all at once if you want.
