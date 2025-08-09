@@ -153,13 +153,10 @@ describe('Meeting Create - Loading', function () {
     it('has a button on the meeting.index page that links to it', function () {
         loginAsAdmin();
 
-        # Create a meeting instance to appear on the index page
-        $meeting = Meeting::factory()->create();
-
         # get() will basically say "go to this route"
         get(route('meeting.index'))
             # assertSee() simply means that what you're looking for shows up in the HTML somewhere on that page
-            ->assertSee(route('meeting.show', $meeting));
+            ->assertSee(route('meeting.create'));
     })->wip();
 
     # We only focus on one test at a time, so leave this one as a todo()
@@ -199,6 +196,9 @@ We don't really need to test that you are putting this in a ``<flux:card>`` or `
 After you are done refactoring, **Run the tests again!** Double check that everything is still green and that you didn't break anything accidentally.
 
 That's it, now move on to the next test.
+
+# Example Tests
+* [[Example Test - Create Button on Index]]
 
 # Helpers and Info
 
