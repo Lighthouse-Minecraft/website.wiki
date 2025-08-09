@@ -134,3 +134,52 @@ describe('Meeting Create - Permissions and Security', function () {
 ```
 
 You can just do this step as you go for each test instead of all at once if you want.
+
+## Write Your Test and GO!
+
+The general setup of a test is in 3 parts. Arrange, Act, Assert. Basically set up what you need for the test starting conditions first, then run the test, then Assert, or verify, that you got the results that you're expecting.
+
+Change the ``todo()`` on the ``describe()`` that you will be working on to ``wip()`` (Work In Progress), and do the same for the specific test you're working on.
+
+```php
+<?php
+
+# Don't forget your includes
+use App\Models\Meeting;
+use function Pest\Laravel\get;
+
+describe('Meeting Create - Loading', function () {
+
+    it('has a button on the meeting.index page that links to it', function () {
+        loginAsAdmin();
+
+        # Create a meeting instance to appear on the index page
+        $meeting = Meeting::factory()->create();
+
+        # get() will basically say "go to this route"
+        get(route('meeting.index'))
+            # assertSee() simply means that what you're looking for shows up in the HTML somewhere on that page
+            ->assertSee(route('meeting.show', $meeting));
+    })->wip();
+
+    # We only focus on one test at a time, so leave this one as a todo()
+    it('loads successfully with its view')->todo();
+
+# Mark the whole describe section as a Work in Progress
+})->wip(assignee: 'jonzenor', issue: 13);
+
+```
+
+# Helpers and Info
+
+## loginAsAdmin()
+
+You can run loginAsAdmin() to create an admin user and perform the test as if it's that user.
+
+Use admin for all testing unless specifically testing another permission set for something. Each test should only focus on one thing, so rule out permissions during most testing by just using admin.
+
+## Factories
+
+A Factory will create fake data for you with the correct structure for your models. This way we don't have to spend time creating realistic data manually as we go.
+
+You can use ``php artisan make:factory ModelFactory --model Model`` to create a factory file for your model.
