@@ -195,7 +195,7 @@ We don't really need to test that you are putting this in a ``<flux:card>`` or `
 
 After you are done refactoring, **Run the tests again!** Double check that everything is still green and that you didn't break anything accidentally.
 
-That's it, now move on to the next test.
+That's it, now update your ``wip()`` status on that test to ``done()`` and move on to the next test.
 
 # Example Tests
 * [[Example Test - Page Loading]]
